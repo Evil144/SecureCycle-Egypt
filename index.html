@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureCycle Egypt — خطة العمل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1628;
+  --navy2:#0f2044;
+  --blue:#1565C0;
+  --blue2:#1976D2;
+  --cyan:#00BCD4;
+  --green:#2E7D32;
+  --green2:#43A047;
+  --orange:#E65100;
+  --orange2:#F57C00;
+  --gold:#FFB300;
+  --white:#ffffff;
+  --off:#f8f9fc;
+  --gray:#64748b;
+  --light:#e8edf5;
+  --card:#ffffff;
+  --text:#1a2332;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 4px 24px rgba(10,22,40,.10);
+  --shadow-lg:0 12px 48px rgba(10,22,40,.18);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--off);color:var(--text);direction:rtl;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(10,22,40,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:66px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo .icon{width:36px;height:36px;background:linear-gradient(135deg,var(--cyan),var(--blue));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-logo span{color:#fff;font-weight:700;font-size:1.15rem;font-family:'Tajawal',sans-serif}
+.nav-links{display:flex;gap:2px}
+.nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.85rem;padding:6px 14px;border-radius:8px;transition:all .25s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.1)}
+.nav-cta{background:var(--cyan);color:var(--navy)!important;font-weight:700!important;border-radius:8px;padding:8px 18px!important}
+.nav-cta:hover{background:#26C6DA!important;background:rgba(0,188,212,.9)!important}
+
+/* HERO */
+#hero{min-height:100vh;background:linear-gradient(160deg,#060e1e 0%,#0a1a35 45%,#0d2248 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-circle{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18}
+.hero-circle.c1{width:600px;height:600px;background:var(--blue);top:-200px;left:-150px}
+.hero-circle.c2{width:500px;height:500px;background:var(--cyan);bottom:-150px;right:-100px}
+.hero-circle.c3{width:300px;height:300px;background:var(--green);top:30%;left:40%}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,188,212,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,188,212,.04) 1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite}
+@keyframes gridMove{from{background-position:0 0}to{background-position:60px 60px}}
+.hero-content{position:relative;z-index:2;max-width:900px;padding:2rem}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,188,212,.15);border:1px solid rgba(0,188,212,.3);color:var(--cyan);padding:8px 20px;border-radius:100px;font-size:.85rem;font-weight:600;margin-bottom:2rem;animation:fadeDown .8s ease}
+.hero-badge .dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-title{font-family:'Tajawal',sans-serif;font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:1rem;animation:fadeUp .9s .1s both}
+.hero-title .accent{color:var(--cyan)}
+.hero-subtitle{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,.65);margin-bottom:2.5rem;line-height:1.7;animation:fadeUp .9s .2s both}
+.hero-orbis{font-size:.85rem;color:rgba(255,255,255,.35);margin-bottom:2rem;animation:fadeUp .9s .25s both;letter-spacing:.05em}
+.hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .3s both}
+.btn-primary{background:var(--cyan);color:var(--navy);padding:14px 32px;border-radius:100px;font-weight:700;font-size:1rem;text-decoration:none;transition:all .25s;box-shadow:0 0 30px rgba(0,188,212,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,188,212,.5)}
+.btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff;padding:14px 32px;border-radius:100px;font-weight:600;font-size:1rem;text-decoration:none;transition:all .25s}
+.btn-outline:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.6)}
+.hero-stats{display:flex;gap:2rem;justify-content:center;margin-top:4rem;flex-wrap:wrap;animation:fadeUp .9s .4s both}
+.hero-stat{text-align:center}
+.hero-stat .num{font-family:'Tajawal',sans-serif;font-size:2rem;font-weight:800;color:var(--cyan)}
+.hero-stat .lbl{font-size:.8rem;color:rgba(255,255,255,.5)}
+.hero-divider{width:1px;height:40px;background:rgba(255,255,255,.15);margin:auto 0}
+
+/* SCROLL INDICATOR */
+.scroll-down{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.4);font-size:.75rem;animation:bounce 2s infinite}
+.scroll-arrow{width:22px;height:22px;border-right:2px solid rgba(255,255,255,.3);border-bottom:2px solid rgba(255,255,255,.3);transform:rotate(45deg)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* SECTIONS COMMON */
+section{padding:90px 2rem}
+.container{max-width:1200px;margin:0 auto}
+.section-tag{display:inline-block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);background:rgba(21,101,192,.1);padding:5px 16px;border-radius:100px;margin-bottom:1rem}
+.section-title{font-family:'Tajawal',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:var(--navy);margin-bottom:.75rem;line-height:1.2}
+.section-sub{color:var(--gray);font-size:1.05rem;line-height:1.7;max-width:680px}
+
+/* PROBLEM */
+#problem{background:#fff}
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.problem-card{border-radius:var(--radius);padding:2rem;border:1.5px solid transparent;transition:all .3s;position:relative;overflow:hidden;cursor:default}
+.problem-card::before{content:'';position:absolute;inset:0;opacity:0;transition:.3s}
+.problem-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.problem-card.blue{background:linear-gradient(135deg,#e3f2fd,#bbdefb);border-color:#90CAF9}
+.problem-card.blue:hover::before{background:linear-gradient(135deg,rgba(21,101,192,.05),transparent)}
+.problem-card.orange{background:linear-gradient(135deg,#fff3e0,#ffe0b2);border-color:#FFCC80}
+.problem-card.green{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-color:#A5D6A7}
+.problem-icon{font-size:2.5rem;margin-bottom:1rem}
+.problem-card h3{font-family:'Tajawal',sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:.75rem;color:var(--navy)}
+.problem-card ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.problem-card ul li{font-size:.92rem;color:#374151;padding-right:1.2rem;position:relative;line-height:1.6}
+.problem-card ul li::before{content:'•';position:absolute;right:0;color:var(--blue);font-weight:700}
+
+/* SOLUTION */
+#solution{background:var(--navy);color:#fff}
+#solution .section-title{color:#fff}
+#solution .section-sub{color:rgba(255,255,255,.6)}
+#solution .section-tag{color:var(--cyan);background:rgba(0,188,212,.1)}
+.solution-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.step-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:2rem;text-align:center;transition:all .3s;position:relative;overflow:hidden}
+.step-card:hover{background:rgba(255,255,255,.1);transform:translateY(-4px);border-color:rgba(0,188,212,.3)}
+.step-num{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:800;margin:0 auto 1.25rem}
+.step-num.s1{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff}
+.step-num.s2{background:linear-gradient(135deg,var(--green),#66BB6A);color:#fff}
+.step-num.s3{background:linear-gradient(135deg,var(--orange),var(--gold));color:#fff}
+.step-card h3{font-family:'Tajawal',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:.75rem;color:#fff}
+.step-card p{font-size:.9rem;color:rgba(255,255,255,.65);line-height:1.7}
+.step-arrow{display:none}
+
+/* CANVAS */
+#canvas{background:var(--off)}
+.canvas-grid{display:grid;gap:1rem;margin-top:3rem}
+.canvas-row{display:grid;gap:1rem}
+.canvas-row.r1{grid-template-columns:1fr 1fr 1.2fr 1fr 1fr}
+.canvas-row.r2{grid-template-columns:1fr 2fr}
+.canvas-row.r3{grid-template-columns:1fr 1fr}
+.canvas-cell{background:#fff;border-radius:var(--radius-sm);padding:1.25rem;border:1.5px solid var(--light);transition:all .3s}
+.canvas-cell:hover{box-shadow:var(--shadow);border-color:#c7d4e8;transform:translateY(-2px)}
+.canvas-cell .cell-title{font-size:.8rem;font-weight:700;color:var(--blue);margin-bottom:.75rem;display:flex;align-items:center;gap:6px;border-bottom:1.5px solid var(--light);padding-bottom:.5rem}
+.canvas-cell ul{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.canvas-cell ul li{font-size:.82rem;color:#374151;padding-right:1rem;position:relative;line-height:1.5}
+.canvas-cell ul li::before{content:'›';position:absolute;right:0;color:var(--cyan);font-weight:700}
+.cell-value{background:linear-gradient(135deg,#0f2044,#1565C0);border-color:var(--blue)!important}
+.cell-value .cell-title{color:var(--cyan);border-color:rgba(0,188,212,.2)}
+.cell-value ul li{color:rgba(255,255,255,.8)}
+.cell-value ul li::before{color:var(--gold)}
+.cell-cost{background:linear-gradient(135deg,#f3f4f6,#e8edf5)}
+.cell-revenue{background:linear-gradient(135deg,#e8f5e9,#f0fdf4)}
+
+/* REVENUE */
+#revenue{background:#fff}
+.revenue-table{width:100%;border-collapse:collapse;margin-top:2rem;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.revenue-table thead tr{background:var(--navy);color:#fff}
+.revenue-table th{padding:1rem 1.25rem;font-size:.9rem;font-weight:600;text-align:right}
+.revenue-table td{padding:.9rem 1.25rem;font-size:.88rem;border-bottom:1px solid var(--light)}
+.revenue-table tr:nth-child(even){background:var(--off)}
+.revenue-table tr:hover{background:#e8f4fd}
+.revenue-table .tag{display:inline-block;padding:3px 12px;border-radius:100px;font-size:.75rem;font-weight:700}
+.tag-high{background:#e8f5e9;color:#2E7D32}
+.tag-med{background:#fff3e0;color:#E65100}
+.tag-fixed{background:#e3f2fd;color:#1565C0}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3rem}
+.stat-card{background:var(--off);border-radius:var(--radius);padding:1.75rem;border:1.5px solid var(--light);text-align:center;transition:all .3s}
+.stat-card:hover{box-shadow:var(--shadow-lg);border-color:#c7d4e8;transform:translateY(-3px)}
+.stat-card .big{font-family:'Tajawal',sans-serif;font-size:2.2rem;font-weight:800}
+.stat-card.c-blue .big{color:var(--blue)}
+.stat-card.c-green .big{color:var(--green)}
+.stat-card.c-orange .big{color:var(--orange)}
+.stat-card .lbl{font-size:.85rem;color:var(--gray);margin-top:.35rem}
+
+/* WEBSITE */
+#website{background:var(--navy);color:#fff}
+#website .section-title{color:#fff}
+#website .section-sub{color:rgba(255,255,255,.6)}
+#website .section-tag{color:var(--gold);background:rgba(255,179,0,.1)}
+.site-layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.layer-card{border-radius:var(--radius);padding:2rem;border:1px solid rgba(255,255,255,.1);transition:all .3s;position:relative;overflow:hidden}
+.layer-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.layer-card.l1{background:rgba(21,101,192,.15)}
+.layer-card.l1::after{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.layer-card.l2{background:rgba(46,125,50,.15)}
+.layer-card.l2::after{background:linear-gradient(90deg,var(--green),#81C784)}
+.layer-card.l3{background:rgba(230,81,0,.15)}
+.layer-card.l3::after{background:linear-gradient(90deg,var(--orange),var(--gold))}
+.layer-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.layer-num{font-family:'Tajawal',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;margin-bottom:.75rem;opacity:.7}
+.layer-card h3{font-family:'Tajawal',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.layer-card .layer-name{font-size:.85rem;color:rgba(255,255,255,.5);margin-bottom:1rem}
+.layer-card ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.layer-card ul li{font-size:.87rem;color:rgba(255,255,255,.7);padding-right:1.2rem;position:relative;line-height:1.6}
+.layer-card ul li::before{content:'✓';position:absolute;right:0;font-size:.75rem}
+.l1 ul li::before{color:var(--cyan)}
+.l2 ul li::before{color:#81C784}
+.l3 ul li::before{color:var(--gold)}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:2rem}
+.tech-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-sm);padding:1.25rem;transition:all .3s}
+.tech-card:hover{background:rgba(255,255,255,.1);border-color:rgba(0,188,212,.3)}
+.tech-card h4{font-size:.95rem;font-weight:600;color:var(--cyan);margin-bottom:.5rem}
+.tech-card p{font-size:.84rem;color:rgba(255,255,255,.6);line-height:1.6}
+
+/* LEGAL + ROADMAP */
+#execution{background:var(--off)}
+.legal-box{background:linear-gradient(135deg,#0f2044,#1565C0);border-radius:var(--radius);padding:2.5rem;color:#fff;margin-top:2rem;border:1px solid rgba(0,188,212,.2)}
+.legal-box h3{font-family:'Tajawal',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:1rem;color:var(--cyan)}
+.legal-box ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.75rem}
+.legal-box ul li{font-size:.9rem;color:rgba(255,255,255,.8);padding-right:1.5rem;position:relative}
+.legal-box ul li::before{content:'✓';position:absolute;right:0;color:var(--cyan);font-weight:700}
+.roadmap{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem;position:relative}
+.roadmap::before{content:'';position:absolute;right:28px;top:30px;bottom:30px;width:2px;background:linear-gradient(180deg,var(--blue),var(--cyan),var(--green));opacity:.3}
+.road-item{display:flex;gap:1.25rem;align-items:flex-start}
+.road-dot{width:56px;min-width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;text-align:center;line-height:1.2;border:2px solid;z-index:1}
+.road-dot.d1{background:#e3f2fd;border-color:var(--blue);color:var(--blue)}
+.road-dot.d2{background:#e8f5e9;border-color:var(--green);color:var(--green)}
+.road-dot.d3{background:#fff3e0;border-color:var(--orange);color:var(--orange)}
+.road-dot.d4{background:#f3e5f5;border-color:#7B1FA2;color:#7B1FA2}
+.road-body{flex:1;background:#fff;border-radius:var(--radius-sm);padding:1.25rem;border:1.5px solid var(--light)}
+.road-body h4{font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.5rem}
+.road-body ul{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.road-body ul li{font-size:.86rem;color:#374151;padding-right:1rem;position:relative}
+.road-body ul li::before{content:'›';position:absolute;right:0;color:var(--cyan);font-weight:700}
+.capex-table{width:100%;border-collapse:collapse;margin-top:2rem;border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow)}
+.capex-table th{background:var(--navy);color:#fff;padding:.9rem 1.25rem;font-size:.88rem;text-align:right}
+.capex-table td{padding:.85rem 1.25rem;font-size:.87rem;border-bottom:1px solid var(--light)}
+.capex-table tr:nth-child(even){background:#f0f4f8}
+.capex-total td{background:linear-gradient(135deg,#fff3e0,#ffe0b2);font-weight:700;color:var(--orange);font-size:.95rem}
+
+/* AI */
+#ai{background:#fff}
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem}
+.ai-card{border-radius:var(--radius);padding:1.75rem;border:1.5px solid var(--light);transition:all .35s;position:relative;overflow:hidden}
+.ai-card::before{content:'';position:absolute;top:0;right:0;left:0;height:4px;border-radius:var(--radius) var(--radius) 0 0}
+.ai-card.ai1::before{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.ai-card.ai2::before{background:linear-gradient(90deg,var(--green),#81C784)}
+.ai-card.ai3::before{background:linear-gradient(90deg,var(--orange),var(--gold))}
+.ai-card.ai4::before{background:linear-gradient(90deg,#7B1FA2,#CE93D8)}
+.ai-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c7d4e8}
+.ai-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+.ai1 .ai-icon{background:#e3f2fd}
+.ai2 .ai-icon{background:#e8f5e9}
+.ai3 .ai-icon{background:#fff3e0}
+.ai4 .ai-icon{background:#f3e5f5}
+.ai-card h3{font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:.5rem}
+.ai-card p{font-size:.87rem;color:var(--gray);line-height:1.7}
+
+/* CLOSING */
+#closing{background:linear-gradient(160deg,#060e1e 0%,#0a1a35 50%,#0d2248 100%);color:#fff;text-align:center;padding:100px 2rem}
+.closing-inner{max-width:760px;margin:0 auto}
+.closing-icon{font-size:4rem;margin-bottom:1.5rem;animation:spin 8s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.closing-inner h2{font-family:'Tajawal',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;margin-bottom:1rem;line-height:1.15}
+.closing-inner h2 .acc{color:var(--cyan)}
+.closing-inner p{font-size:1.05rem;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:2rem}
+.closing-orbis{margin-top:3rem;font-size:.85rem;color:rgba(255,255,255,.3);letter-spacing:.08em;border-top:1px solid rgba(255,255,255,.08);padding-top:2rem}
+
+/* ANIMATIONS */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:900px){
+  .canvas-row.r1{grid-template-columns:1fr 1fr}
+  .canvas-row.r2{grid-template-columns:1fr}
+  .canvas-row.r3{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .canvas-row.r1{grid-template-columns:1fr}
+  nav{padding:0 1rem}
+  section{padding:70px 1.25rem}
+}
+
+/* PROGRESS BAR */
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--blue));z-index:9999;transition:width .1s}
+</style>
+</head>
+<body>
+
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">
+      <div class="icon">♻</div>
+      <span>SecureCycle Egypt</span>
+    </a>
+    <div class="nav-links">
+      <a href="#problem">المشكلة</a>
+      <a href="#solution">الحل</a>
+      <a href="#canvas">النموذج التجاري</a>
+      <a href="#revenue">الإيرادات</a>
+      <a href="#website">الموقع</a>
+      <a href="#execution">التنفيذ</a>
+      <a href="#ai">التكنولوجيا</a>
+      <a href="#closing" class="nav-cta">التواصل</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-circle c1"></div>
+    <div class="hero-circle c2"></div>
+    <div class="hero-circle c3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> IT Asset Disposition — مصر | ITAD</div>
+    <h1 class="hero-title">
+      <span class="accent">SecureCycle</span><br>Egypt
+    </h1>
+    <p class="hero-subtitle">منظومة التخلص الآمن من الأجهزة الإلكترونية<br>مع توثيق قانوني معتمد وإعادة تدوير مستدامة</p>
+    <p class="hero-orbis">إعداد فريق ORBIS — لجنة Project Management</p>
+    <div class="hero-buttons">
+      <a href="#solution" class="btn-primary">اكتشف الحل</a>
+      <a href="#canvas" class="btn-outline">خطة العمل</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">151</div>
+        <div class="lbl">قانون حماية البيانات</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="num">صفر</div>
+        <div class="lbl">منافس في السوق المصري</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="num">17B$</div>
+        <div class="lbl">حجم سوق ITAD عالمياً</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-down">
+    <span>مرر للأسفل</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">المشكلة</span>
+      <h2 class="section-title">ثلاثة أضلاع خطيرة يتجاهلها السوق</h2>
+      <p class="section-sub">الشركات والمستشفيات والجهات الحكومية في مصر تتخلص من أجهزتها القديمة بطرق عشوائية تعرّضها لمخاطر قانونية ومالية جسيمة.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card blue reveal">
+        <div class="problem-icon">🔓</div>
+        <h3>خطر تسريب البيانات</h3>
+        <ul>
+          <li>الأجهزة تُباع للخردة وعليها بيانات سرية بالغة الخطورة</li>
+          <li>ملفات مرضى وحسابات بنكية وبيانات موظفين في خطر مستمر</li>
+          <li>قانون 151/2020 يُعرّض المؤسسة لغرامات ومحاكمات</li>
+          <li>حالات تسريب مسجّلة في مصر تكلّفت ملايين الجنيهات</li>
+        </ul>
+      </div>
+      <div class="problem-card orange reveal">
+        <div class="problem-icon">📋</div>
+        <h3>غياب الإثبات القانوني</h3>
+        <ul>
+          <li>لا وثيقة رسمية تُثبت التخلص الآمن من الجهاز</li>
+          <li>الجهات الرقابية تطالب بوثائق إعدام البيانات</li>
+          <li>المؤسسة بلا دفاع قانوني أمام أي شكوى أو تحقيق</li>
+          <li>التوثيق الدولي أصبح شرطاً في المناقصات الكبرى</li>
+        </ul>
+      </div>
+      <div class="problem-card green reveal">
+        <div class="problem-icon">🌍</div>
+        <h3>خسارة اقتصادية وبيئية</h3>
+        <ul>
+          <li>أجهزة بقيمة حقيقية تُباع بأسعار خردة زهيدة</li>
+          <li>النفايات الإلكترونية تلوّث البيئة بمعادن ثقيلة</li>
+          <li>لا منظومة رسمية معتمدة لإعادة التدوير في مصر</li>
+          <li>خسارة عائد ذهب ونحاس وبالاديوم يمكن استخراجه</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">الحل</span>
+      <h2 class="section-title">منظومة متكاملة في ثلاث خطوات</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.6)">SecureCycle Egypt تحوّل مشكلة قانونية ومالية إلى فرصة اقتصادية آمنة للمؤسسات.</p>
+    </div>
+    <div class="solution-steps">
+      <div class="step-card reveal">
+        <div class="step-num s1">1</div>
+        <h3>الجمع الآمن</h3>
+        <p>نجمع الأجهزة القديمة من المؤسسة بسيارات نقل مؤمنة مع توثيق رقمي لكل جهاز عند الاستلام وإصدار إيصال رسمي فوري.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num s2">2</div>
+        <h3>المسح المعتمد دولياً</h3>
+        <p>مسح شامل للبيانات بأدوات Blancco وCertus المعتمدة دولياً، مع تسجيل كل عملية على شبكة Blockchain لضمان عدم التزوير.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num s3">3</div>
+        <h3>التوثيق والاستثمار</h3>
+        <p>إصدار شهادة قانونية رسمية موثقة + بيع الأجهزة Refurbished بأسعار تنافسية أو إعادة تدوير المعادن النفيسة من الأجهزة التالفة.</p>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:3rem;background:rgba(0,188,212,.08);border:1px solid rgba(0,188,212,.2);border-radius:var(--radius);padding:2rem">
+      <h3 style="font-family:'Tajawal',sans-serif;font-size:1.2rem;font-weight:700;color:var(--cyan);margin-bottom:1rem">لماذا الآن؟ — السوق لن ينتظر</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
+        <div style="font-size:.9rem;color:rgba(255,255,255,.75);padding-right:1.2rem;position:relative">
+          <span style="position:absolute;right:0;color:var(--cyan)">◆</span>
+          قانون 151/2020 بدأ التفعيل الفعلي — الغرامات حقيقية
+        </div>
+        <div style="font-size:.9rem;color:rgba(255,255,255,.75);padding-right:1.2rem;position:relative">
+          <span style="position:absolute;right:0;color:var(--cyan)">◆</span>
+          السوق المصري خالٍ تماماً من لاعب ITAD معتمد (Blue Ocean)
+        </div>
+        <div style="font-size:.9rem;color:rgba(255,255,255,.75);padding-right:1.2rem;position:relative">
+          <span style="position:absolute;right:0;color:var(--cyan)">◆</span>
+          التحول الرقمي يعني موجة استبدال أجهزة ضخمة قادمة
+        </div>
+        <div style="font-size:.9rem;color:rgba(255,255,255,.75);padding-right:1.2rem;position:relative">
+          <span style="position:absolute;right:0;color:var(--cyan)">◆</span>
+          الطلب قادم بقوة القانون — بوجود العرض أو بدونه
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CANVAS -->
+<section id="canvas">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">Business Model Canvas</span>
+      <h2 class="section-title">النموذج التجاري — الخانات التسع</h2>
+      <p class="section-sub">خارطة عمل متكاملة تُحدد كيف تخلق SecureCycle Egypt قيمة وتُوصلها وتحتفظ بها.</p>
+    </div>
+    <div class="canvas-grid reveal">
+      <div class="canvas-row r1">
+        <div class="canvas-cell">
+          <div class="cell-title">🤝 الشركاء</div>
+          <ul>
+            <li>وزارة الاتصالات ITIDA</li>
+            <li>وزارة البيئة</li>
+            <li>شركات لوجستيك</li>
+            <li>مصانع الصهر</li>
+            <li>Blancco / Certus</li>
+          </ul>
+        </div>
+        <div class="canvas-cell">
+          <div class="cell-title">⚙️ الأنشطة</div>
+          <ul>
+            <li>جمع الأجهزة</li>
+            <li>مسح البيانات</li>
+            <li>إعادة التأهيل</li>
+            <li>إصدار الشهادات</li>
+            <li>إعادة التدوير</li>
+          </ul>
+        </div>
+        <div class="canvas-cell cell-value">
+          <div class="cell-title">💎 القيمة المُقدَّمة</div>
+          <ul>
+            <li>حماية قانونية كاملة</li>
+            <li>شهادة Blockchain</li>
+            <li>عائد مادي أفضل</li>
+            <li>امتثال قانون 151</li>
+            <li>حل بيئي مسؤول</li>
+          </ul>
+        </div>
+        <div class="canvas-cell">
+          <div class="cell-title">💬 علاقات العملاء</div>
+          <ul>
+            <li>عقود سنوية</li>
+            <li>لوحة تحكم خاصة</li>
+            <li>تقارير دورية</li>
+            <li>دعم مخصص</li>
+          </ul>
+        </div>
+        <div class="canvas-cell">
+          <div class="cell-title">👥 شرائح العملاء</div>
+          <ul>
+            <li>البنوك والمالية</li>
+            <li>المستشفيات</li>
+            <li>الجهات الحكومية</li>
+            <li>شركات IT</li>
+            <li>الاتصالات</li>
+            <li>الجامعات</li>
+          </ul>
+        </div>
+      </div>
+      <div class="canvas-row r2">
+        <div class="canvas-cell">
+          <div class="cell-title">🏗️ الموارد الرئيسية</div>
+          <ul>
+            <li>مركز تقني معتمد</li>
+            <li>أسطول نقل مؤمن</li>
+            <li>منصة AI إلكترونية</li>
+            <li>تراخيص Blancco</li>
+            <li>كوادر تقنية متخصصة</li>
+          </ul>
+        </div>
+        <div class="canvas-cell">
+          <div class="cell-title">📣 قنوات التوزيع والتسويق</div>
+          <ul>
+            <li>فريق مبيعات B2B مباشر للمؤسسات الكبرى</li>
+            <li>المناقصات الحكومية الرسمية</li>
+            <li>متجر إلكتروني للأجهزة Refurbished</li>
+            <li>شراكات مع شركات IT والصيانة</li>
+            <li>حملات توعية بعقوبات قانون 151 لجذب العملاء</li>
+          </ul>
+        </div>
+      </div>
+      <div class="canvas-row r3">
+        <div class="canvas-cell cell-cost">
+          <div class="cell-title">💸 هيكل التكاليف</div>
+          <ul>
+            <li>إيجار المركز التقني والمستودع</li>
+            <li>معدات Wiping وShredding</li>
+            <li>رواتب المهندسين والفنيين</li>
+            <li>تراخيص Blancco / Certus</li>
+            <li>تطوير المنصة الإلكترونية</li>
+            <li>التسويق B2B</li>
+          </ul>
+        </div>
+        <div class="canvas-cell cell-revenue">
+          <div class="cell-title">💰 مصادر الإيرادات</div>
+          <ul>
+            <li>رسوم مسح البيانات لكل جهاز (500–2,000 جنيه)</li>
+            <li>رسوم شهادة التوثيق الرسمية</li>
+            <li>هامش بيع Refurbished (40–70%)</li>
+            <li>بيع معادن نفيسة (ذهب، نحاس، بالاديوم)</li>
+            <li>عقود اشتراك سنوية</li>
+            <li>استشارات Data Compliance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVENUE -->
+<section id="revenue">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">الإيرادات</span>
+      <h2 class="section-title">طرق الربح بالتفصيل</h2>
+      <p class="section-sub">ستة مصادر إيراد متنوعة تضمن استقرار التدفق النقدي وتعظيم العائد على الاستثمار.</p>
+    </div>
+    <div class="reveal">
+      <table class="revenue-table">
+        <thead>
+          <tr>
+            <th>مصدر الإيراد</th>
+            <th>التفاصيل والتسعير</th>
+            <th>نوع الدخل</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>رسوم مسح البيانات</strong></td>
+            <td>500–2,000 جنيه لكل جهاز حسب النوع والحساسية</td>
+            <td><span class="tag tag-fixed">ثابت ومضمون</span></td>
+          </tr>
+          <tr>
+            <td><strong>شهادة التوثيق</strong></td>
+            <td>شهادة Blockchain رسمية — رسوم إضافية لكل عميل</td>
+            <td><span class="tag tag-high">تكلفة منخفضة / قيمة عالية</span></td>
+          </tr>
+          <tr>
+            <td><strong>بيع Refurbished</strong></td>
+            <td>هامش 40–70% على أجهزة اشتُريت بسعر خردة وأُعيد تأهيلها</td>
+            <td><span class="tag tag-high">الأعلى ربحية</span></td>
+          </tr>
+          <tr>
+            <td><strong>بيع المعادن النفيسة</strong></td>
+            <td>ذهب + نحاس + بالاديوم من البوردات — بيع لمصانع الصهر</td>
+            <td><span class="tag tag-fixed">ثابت ومستقل</span></td>
+          </tr>
+          <tr>
+            <td><strong>عقود اشتراك سنوية</strong></td>
+            <td>عقود مع المؤسسات الكبرى لجمع دوري منتظم طوال العام</td>
+            <td><span class="tag tag-high">دخل Recurring مستقر</span></td>
+          </tr>
+          <tr>
+            <td><strong>استشارات Data Compliance</strong></td>
+            <td>مساعدة الشركات على الامتثال لقانون 151/2020 وتدريب الفرق</td>
+            <td><span class="tag tag-med">دخل إضافي منخفض التكلفة</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card c-blue reveal">
+        <div class="big">50+</div>
+        <div class="lbl">جهاز يومياً — الطاقة الاستيعابية الأولى</div>
+      </div>
+      <div class="stat-card c-green reveal">
+        <div class="big">+750K</div>
+        <div class="lbl">جنيه/شهر إيرادات متوقعة (نمو تصاعدي)</div>
+      </div>
+      <div class="stat-card c-orange reveal">
+        <div class="big">12–18</div>
+        <div class="lbl">شهراً فترة استرداد رأس المال</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEBSITE -->
+<section id="website">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">الموقع الإلكتروني</span>
+      <h2 class="section-title">SecureCycle.eg — القلب العملياتي</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.6)">الموقع ليس واجهة تعريفية فقط — بل منظومة تشغيل كاملة تربط المؤسسات بالخدمة وتُثبت قانونياً كل عملية.</p>
+    </div>
+    <div class="site-layers">
+      <div class="layer-card l1 reveal">
+        <div class="layer-num">الطبقة الأولى</div>
+        <h3>Landing Page للمؤسسات</h3>
+        <div class="layer-name">تستهدف: البنوك / المستشفيات / الحكومة</div>
+        <ul>
+          <li>رسالة محورية: الأمان القانوني وليس البيئة</li>
+          <li>عرض عقوبات قانون 151/2020 بشكل جلي</li>
+          <li>زر واضح: «احصل على عرض سعر مجاني خلال 24 ساعة»</li>
+          <li>أرقام حية: شهادات صادرة، عملاء، بيانات مُعدمة</li>
+          <li>AI Valuation — تسعير فوري برفع صورة الجهاز</li>
+        </ul>
+      </div>
+      <div class="layer-card l2 reveal">
+        <div class="layer-num">الطبقة الثانية</div>
+        <h3>Client Portal المحمي</h3>
+        <div class="layer-name">تستهدف: العملاء المتعاقدين</div>
+        <ul>
+          <li>لوحة تحكم خاصة بكل مؤسسة</li>
+          <li>تتبع حي: استلام → مسح → شهادة صادرة</li>
+          <li>تحميل الشهادات PDF مع QR Code للتحقق</li>
+          <li>سجل كامل لكل العمليات مرتبط بـ Blockchain</li>
+          <li>تقارير دورية قابلة للرفع للجهات الرقابية</li>
+        </ul>
+      </div>
+      <div class="layer-card l3 reveal">
+        <div class="layer-num">الطبقة الثالثة</div>
+        <h3>متجر Refurbished</h3>
+        <div class="layer-name">تستهدف: الأفراد والطلاب والشركات الناشئة</div>
+        <ul>
+          <li>أجهزة بأسعار 40–60% أقل من السوق مع ضمان</li>
+          <li>تقييم واضح: Grade A / B / C</li>
+          <li>شهادة بيانات نظيفة مرفقة مع كل جهاز</li>
+          <li>يموّل جزءاً كبيراً من التكاليف التشغيلية</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:3rem">
+      <h3 style="font-family:'Tajawal',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:1.5rem">المميزات التقنية الذكية</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>🤖 AI Valuation Tool</h4>
+          <p>العميل يرفع صورة الجهاز، والذكاء الاصطناعي يُعطيه سعراً تقديرياً فورياً بدون انتظار فريق المبيعات — يقلل التكاليف ويُسرّع القرار.</p>
+        </div>
+        <div class="tech-card">
+          <h4>⛓️ Blockchain Verifier</h4>
+          <p>كل شهادة لها Hash مسجّل على Blockchain — غير قابل للتزوير. أي جهة رقابية تتحقق بنفسها عبر QR Code في ثوانٍ.</p>
+        </div>
+        <div class="tech-card">
+          <h4>📊 Predictive Analytics</h4>
+          <p>تحليل بيانات العملاء للتنبؤ بموعد استبدال أجهزتهم — نتواصل قبل 3 أشهر بعروض تلقائية ونُقلل معدل الفقد.</p>
+        </div>
+        <div class="tech-card">
+          <h4>🗺️ Logistics AI</h4>
+          <p>ربط نظام الجمع بـ Google Maps لتحديد أفضل مسار يومياً — يقلل الوقود والوقت بنسبة تصل لـ 30% مع جدولة تلقائية.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTION -->
+<section id="execution">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">التنفيذ</span>
+      <h2 class="section-title">الهيكل القانوني وخطة التنفيذ والتكاليف</h2>
+      <p class="section-sub">خارطة طريق واضحة من الفكرة إلى الربح في 18 شهراً.</p>
+    </div>
+
+    <div class="reveal">
+      <h3 class="section-sub" style="font-weight:700;color:var(--navy);margin-bottom:.5rem;font-size:1.15rem">الهيكل القانوني الصحيح</h3>
+      <div class="legal-box">
+        <h3>شركة مساهمة خاصة (S.A.E) معتمدة من الحكومة — وليس قطاع أعمال عام</h3>
+        <ul>
+          <li>اعتماد ITIDA — الشرعية التقنية الرسمية</li>
+          <li>بروتوكول وزارة البيئة — صفة «المرخص له بإعادة التدوير»</li>
+          <li>اعتماد أمني للتعامل مع الجهات السيادية والحكومية</li>
+          <li>مرونة القطاع الخاص + مصداقية وثقل القطاع العام</li>
+          <li>تجنب البيروقراطية التي تقتل المشاريع في قطاع الأعمال العام</li>
+          <li>قدرة على التوسع والشراكات الدولية بسرعة عالية</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:3rem">
+      <h3 class="section-sub" style="font-weight:700;color:var(--navy);margin-bottom:1.5rem;font-size:1.15rem">خطة التنفيذ — Roadmap</h3>
+      <div class="roadmap">
+        <div class="road-item">
+          <div class="road-dot d1">ش<br>1-3</div>
+          <div class="road-body">
+            <h4>الأساس القانوني والتقني</h4>
+            <ul>
+              <li>استخراج السجل التجاري وتأسيس الشركة</li>
+              <li>التفاوض على بروتوكول ITIDA ووزارة البيئة</li>
+              <li>شراء تراخيص Blancco / Certus المعتمدة دولياً</li>
+              <li>تجهيز المركز التقني الأول</li>
+            </ul>
+          </div>
+        </div>
+        <div class="road-item">
+          <div class="road-dot d2">ش<br>4-6</div>
+          <div class="road-body">
+            <h4>الـ MVP التجريبي — إثبات الفكرة</h4>
+            <ul>
+              <li>3 عملاء تجريبيين: بنك + مستشفى + شركة IT</li>
+              <li>تطوير Landing Page وإصدار أول دفعة شهادات</li>
+              <li>بناء Case Study قوية للتسويق المؤسسي</li>
+              <li>تطوير أول نسخة من نظام الـ Blockchain</li>
+            </ul>
+          </div>
+        </div>
+        <div class="road-item">
+          <div class="road-dot d3">ش<br>7-12</div>
+          <div class="road-body">
+            <h4>التوسع الأول وفتح الإيرادات</h4>
+            <ul>
+              <li>إطلاق متجر Refurbished الإلكتروني</li>
+              <li>تطوير Client Dashboard الكامل</li>
+              <li>حملة مبيعات B2B مكثفة — هدف 20+ عميل مؤسسي</li>
+              <li>إطلاق AI Valuation Tool على الموقع</li>
+            </ul>
+          </div>
+        </div>
+        <div class="road-item">
+          <div class="road-dot d4">س<br>2</div>
+          <div class="road-body">
+            <h4>التوسع الكبير والقيادة الإقليمية</h4>
+            <ul>
+              <li>فروع في الإسكندرية والمدن الكبرى</li>
+              <li>استكشاف تصدير المعادن النفيسة لأوروبا</li>
+              <li>شراكات دولية وشهادات ISO لتعزيز المصداقية</li>
+              <li>التوسع لأسواق الخليج والمنطقة العربية</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:3rem">
+      <h3 class="section-sub" style="font-weight:700;color:var(--navy);margin-bottom:1rem;font-size:1.15rem">التكاليف الأولية المتوقعة (CAPEX)</h3>
+      <table class="capex-table">
+        <thead>
+          <tr><th>بند التكلفة</th><th>التكلفة التقديرية</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>تراخيص قانونية ومقرات</td><td>500,000 – 1,000,000 جنيه</td></tr>
+          <tr><td>معدات Wiping + Shredding</td><td>1,500,000 – 2,000,000 جنيه</td></tr>
+          <tr><td>تطوير المنصة الإلكترونية</td><td>300,000 – 600,000 جنيه</td></tr>
+          <tr><td>تسويق وعمليات أولى</td><td>200,000 – 400,000 جنيه</td></tr>
+          <tr><td>أسطول نقل أو عقد لوجستيك</td><td>300,000 – 500,000 جنيه</td></tr>
+          <tr class="capex-total"><td>إجمالي رأس المال المبدئي</td><td>2,800,000 – 4,500,000 جنيه</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- AI TECH -->
+<section id="ai">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">التكنولوجيا والذكاء الاصطناعي</span>
+      <h2 class="section-title">ما يجعلنا غير قابلين للتقليد</h2>
+      <p class="section-sub">تقنيات ذكاء اصطناعي مدمجة في كل خطوة تُميّز SecureCycle عن أي منافس مستقبلي.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card ai1 reveal">
+        <div class="ai-icon">👁️</div>
+        <h3>AI Visual Grading</h3>
+        <p>كاميرات Computer Vision تفحص كل جهاز عند الاستلام وتحدد حالته (Scrap أم Refurbish) بدقة تتجاوز 99% مع تسعير فوري بدون تدخل بشري.</p>
+      </div>
+      <div class="ai-card ai2 reveal">
+        <div class="ai-icon">⛓️</div>
+        <h3>Blockchain Certificates</h3>
+        <p>كل شهادة يُسجَّل الـ Hash الخاص بها على Polygon — غير قابلة للتزوير أو الحذف. مصداقية قانونية أمام البنوك والمحاكم والجهات السيادية.</p>
+      </div>
+      <div class="ai-card ai3 reveal">
+        <div class="ai-icon">📈</div>
+        <h3>Predictive Analytics</h3>
+        <p>تحليل بيانات العملاء والتنبؤ بموعد الاستبدال القادم قبل 3–6 أشهر — عروض تلقائية في الوقت المناسب تُعظّم معدل الاحتفاظ بالعملاء.</p>
+      </div>
+      <div class="ai-card ai4 reveal">
+        <div class="ai-icon">🗺️</div>
+        <h3>Logistics Optimization</h3>
+        <p>Google Maps API + خوارزميات التوجيه لتحديد أفضل مسار يومي لسيارات الجمع — توفير 30% من الوقود وتتبع حي من لوحة التحكم المركزية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="container">
+    <div class="closing-inner reveal">
+      <div class="closing-icon">♻</div>
+      <h2>السوق <span class="acc">فاضي</span><br>والقانون <span class="acc">يُلزم</span></h2>
+      <p>
+        SecureCycle Egypt ليست مجرد فكرة — هي الحل الوحيد المنطقي لسوق بكر تماماً في مصر.
+        الطلب قادم بقوة القانون سواء وُجد العرض أم لا.
+        السؤال الوحيد: <strong style="color:var(--cyan)">من سيكون أول من يملأ هذا الفراغ؟</strong>
+      </p>
+      <a href="#hero" class="btn-primary" style="display:inline-block">العودة للأعلى</a>
+      <div class="closing-orbis">
+        إعداد فريق ORBIS — لجنة Project Management &nbsp;|&nbsp; خطة عمل 2025
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (scrollTop / docHeight) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Active nav links
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
